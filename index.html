@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BookLoop | Read Return Repeat</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="site-header">
+<a href="#home" class="brand-logo">
+    <img src="logo.jpeg" class="logo-icon" style="width: 60px; height: 60px; border-radius:12px; object-fit: cover;">
+</a>
+<nav>
+  <a href="#">Home</a>
+  <a href="#books">Books</a>
+  <a href="#exchange">Exchange</a>
+  <a href="#mybooks">My Books</a>
+</nav>
+<input type="text" id="search" class="header-search" placeholder="🔍 Search books..." oninput="searchBooks()">
+<a href="#" class="cart-icon" onclick="openCart(); return false;">🛒 <span id="cartCount">0</span></a>
+</header>
+
+<section class="hero" id="home">
+  <h1>Every Book Deserves Another Reader.</h1>
+  <p>Buy it. Exchange it. Read it. Return it.</p>
+  <a href="#books" class="btn">Explore Books</a>
+</section>
+
+<section id="books">
+  <h2 class="section-title">Explore Our Library</h2>
+  <div class="categories">
+    <button onclick="filterBooks('All')">All</button>
+    <button onclick="filterBooks('Fiction')">Fiction</button>
+    <button onclick="filterBooks('Romance')">Romance</button>
+    <button onclick="filterBooks('Mystery')">Mystery</button>
+    <button onclick="filterBooks('Self Help')">Self Help</button>
+    <button onclick="filterBooks('Kids')">Kids</button>
+  </div>
+  <div class="book-grid" id="bookGrid"></div>
+</section>
+
+<section class="about" id="exchange">
+  <h2 class="section-title">🔄 Exchange Your Books</h2>
+  <p>Exchange your old books with another reader!</p>
+  <div class="panel">
+    <input id="exchangeBook" class="search" placeholder="Enter your book name">
+    <input id="wantedBook" class="search" placeholder="Which book do you want?">
+    <button class="btn green" onclick="exchangeBook()">Submit Exchange Request</button>
+  </div>
+</section>
+
+<section id="mybooks">
+  <h2 class="section-title">❤️ My Books</h2>
+  <div class="panel" id="myBooks">
+    <p>No books added yet. Start exploring!</p>
+  </div>
+</section>
+
+<footer>
+  <h2>📖 BookLoop</h2>
+  <p>Read More. Share More. Waste Less.</p>
+  <p>© 2026 BookLoop | Made with ❤️</p>
+</footer>
+
+<!-- Cart Popup -->
+<div id="cartModal" class="cart-modal">
+  <div class="cart-box">
+    <span class="close-btn" onclick="closeCart()">✖</span>
+    <h2>🛒 Your Cart</h2>
+    <div id="cartItems"></div>
+    <h3 id="cartTotal"></h3>
+    <button class="btn checkout-btn" onclick="checkout()">Pay with Razorpay 💳</button>
+    <button class="btn" onclick="closeCart()">Continue Shopping</button>
+  </div>
+</div>
+
+<div id="message"></div>
+<script src="script.js"></script>
+</body>
+</html>
